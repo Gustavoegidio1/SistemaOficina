@@ -7,6 +7,7 @@ import java.sql.SQLException;
 
 public class Conexao {
 
+
     public static Connection getConnection() throws SQLException {
 
         String url = System.getenv().getOrDefault(
@@ -24,8 +25,13 @@ public class Conexao {
                 ""
         );
 
+        System.out.println("DB_URL configurada: " + url);
+        System.out.println("DB_USER configurado: " + usuario);
+        System.out.println("DB_PASSWORD configurada: " + !senha.isEmpty());
+
         return DriverManager.getConnection(url, usuario, senha);
     }
+
 }
 
 
