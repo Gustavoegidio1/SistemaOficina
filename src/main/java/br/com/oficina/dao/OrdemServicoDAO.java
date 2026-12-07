@@ -1,3 +1,4 @@
+
 package br.com.oficina.dao;
 
 import br.com.oficina.OrdemServico;
@@ -40,7 +41,7 @@ public class OrdemServicoDAO {
         }
 
         String sql = """
-        INSERT INTO Ordem_Servico
+        INSERT INTO ordem_servico
         (Data_Abertura, Modelo_Veiculo, Placa, Quilometragem, Id_Cliente)
         VALUES (?, ?, ?, ?, ?)
         """;
@@ -139,7 +140,7 @@ public class OrdemServicoDAO {
     ) throws SQLException {
 
         String sql = """
-            INSERT INTO Item_Ordem_Servico
+            INSERT INTO item_ordem_servico
             (Nome, Quantidade, Id_Ordem_Servico)
             VALUES (?, ?, ?)
             """;
@@ -170,7 +171,7 @@ public class OrdemServicoDAO {
     ) throws SQLException {
 
         String sql = """
-            INSERT INTO Servico
+            INSERT INTO servico
             (Id_Item, Valor_Cobrado)
             VALUES (?, ?)
             """;
@@ -191,7 +192,7 @@ public class OrdemServicoDAO {
     ) throws SQLException {
 
         String sql = """
-            INSERT INTO Produto
+            INSERT INTO produto
             (Id_Item, Marca, Valor_Venda_Unitario, Custo_Total)
             VALUES (?, ?, ?, ?)
             """;
@@ -219,7 +220,7 @@ public class OrdemServicoDAO {
     ) throws SQLException {
 
         String sql = """
-            INSERT INTO Pneu
+            INSERT INTO pneu
             (Id_Item, Modelo, Largura, Perfil, Aro)
             VALUES (?, ?, ?, ?, ?)
             """;
@@ -243,7 +244,7 @@ public class OrdemServicoDAO {
     ) throws SQLException {
 
         String sql = """
-            INSERT INTO Peca
+            INSERT INTO peca
             (Id_Item, Categoria)
             VALUES (?, ?)
             """;
@@ -267,7 +268,7 @@ public class OrdemServicoDAO {
         String sql = """
     SELECT Data_Abertura, Modelo_Veiculo, Placa,
            Quilometragem, Id_Cliente
-    FROM Ordem_Servico
+    FROM ordem_servico
     WHERE Id_Ordem_Servico = ?
     """;
 
@@ -358,12 +359,12 @@ public class OrdemServicoDAO {
             s.Id_Item AS Id_Servico,
             s.Valor_Cobrado
 
-        FROM Item_Ordem_Servico i
+        FROM item_ordem_servico i
 
-        LEFT JOIN Produto p ON i.Id_Item = p.Id_Item
-        LEFT JOIN Pneu pn ON i.Id_Item = pn.Id_Item
-        LEFT JOIN Peca pc ON i.Id_Item = pc.Id_Item
-        LEFT JOIN Servico s ON i.Id_Item = s.Id_Item
+        LEFT JOIN produto p ON i.Id_Item = p.Id_Item
+        LEFT JOIN pneu pn ON i.Id_Item = pn.Id_Item
+        LEFT JOIN peca pc ON i.Id_Item = pc.Id_Item
+        LEFT JOIN servico s ON i.Id_Item = s.Id_Item
 
         WHERE i.Id_Ordem_Servico = ?
         ORDER BY i.Id_Item
@@ -463,7 +464,7 @@ public class OrdemServicoDAO {
         }
 
         String sql = """
-    UPDATE Ordem_Servico
+    UPDATE ordem_servico
     SET Data_Abertura = ?,
         Modelo_Veiculo = ?,
         Placa = ?,
@@ -501,9 +502,9 @@ public class OrdemServicoDAO {
 
                 // 1. Remove os pneus
                 String sqlPneu = """
-                DELETE FROM Pneu
+                DELETE FROM pneu
                 WHERE Id_Item IN (
-                    SELECT Id_Item FROM Item_Ordem_Servico
+                    SELECT Id_Item FROM item_ordem_servico
                     WHERE Id_Ordem_Servico = ?
                 )
                 """;
@@ -515,9 +516,9 @@ public class OrdemServicoDAO {
 
                 // 2. Remove as peças
                 String sqlPeca = """
-                DELETE FROM Peca
+                DELETE FROM peca
                 WHERE Id_Item IN (
-                    SELECT Id_Item FROM Item_Ordem_Servico
+                    SELECT Id_Item FROM item_ordem_servico
                     WHERE Id_Ordem_Servico = ?
                 )
                 """;
@@ -529,9 +530,9 @@ public class OrdemServicoDAO {
 
                 // 3. Remove os produtos
                 String sqlProduto = """
-                DELETE FROM Produto
+                DELETE FROM produto
                 WHERE Id_Item IN (
-                    SELECT Id_Item FROM Item_Ordem_Servico
+                    SELECT Id_Item FROM item_ordem_servico
                     WHERE Id_Ordem_Servico = ?
                 )
                 """;
@@ -543,9 +544,9 @@ public class OrdemServicoDAO {
 
                 // 4. Remove os serviços
                 String sqlServico = """
-                DELETE FROM Servico
+                DELETE FROM servico
                 WHERE Id_Item IN (
-                    SELECT Id_Item FROM Item_Ordem_Servico
+                    SELECT Id_Item FROM item_ordem_servico
                     WHERE Id_Ordem_Servico = ?
                 )
                 """;
@@ -557,7 +558,7 @@ public class OrdemServicoDAO {
 
                 // 5. Remove os itens gerais
                 String sqlItem = """
-                DELETE FROM Item_Ordem_Servico
+                DELETE FROM item_ordem_servico
                 WHERE Id_Ordem_Servico = ?
                 """;
 
@@ -568,7 +569,7 @@ public class OrdemServicoDAO {
 
                 // 6. Remove a ordem de serviço
                 String sqlOrdem = """
-                DELETE FROM Ordem_Servico
+                DELETE FROM ordem_servico
                 WHERE Id_Ordem_Servico = ?
                 """;
 
@@ -615,7 +616,7 @@ public class OrdemServicoDAO {
 
                 // Verifica se a OS existe
                 String sqlVerificar = """
-                SELECT 1 FROM Ordem_Servico
+                SELECT 1 FROM ordem_servico
                 WHERE Id_Ordem_Servico = ?
                 """;
 
@@ -704,7 +705,7 @@ public class OrdemServicoDAO {
                 // Verifica se o item pertence à OS informada
                 String sqlVerificar = """
                 SELECT 1
-                FROM Item_Ordem_Servico
+                FROM item_ordem_servico
                 WHERE Id_Item = ? AND Id_Ordem_Servico = ?
                 """;
 
@@ -724,7 +725,7 @@ public class OrdemServicoDAO {
 
                 // Atualiza os dados gerais
                 String sqlItem = """
-                UPDATE Item_Ordem_Servico
+                UPDATE item_ordem_servico
                 SET Nome = ?, Quantidade = ?
                 WHERE Id_Item = ?
                 """;
@@ -742,7 +743,7 @@ public class OrdemServicoDAO {
                 if (item instanceof Pneu pneu) {
 
                     String sqlProduto = """
-                    UPDATE Produto
+                    UPDATE produto
                     SET Marca = ?, Valor_Venda_Unitario = ?, Custo_Total = ?
                     WHERE Id_Item = ?
                     """;
@@ -758,7 +759,7 @@ public class OrdemServicoDAO {
                     }
 
                     String sqlPneu = """
-                    UPDATE Pneu
+                    UPDATE pneu
                     SET Modelo = ?, Largura = ?, Perfil = ?, Aro = ?
                     WHERE Id_Item = ?
                     """;
@@ -777,7 +778,7 @@ public class OrdemServicoDAO {
                 } else if (item instanceof Peca peca) {
 
                     String sqlProduto = """
-                    UPDATE Produto
+                    UPDATE produto
                     SET Marca = ?, Valor_Venda_Unitario = ?, Custo_Total = ?
                     WHERE Id_Item = ?
                     """;
@@ -793,7 +794,7 @@ public class OrdemServicoDAO {
                     }
 
                     String sqlPeca = """
-                    UPDATE Peca
+                    UPDATE peca
                     SET Categoria = ?
                     WHERE Id_Item = ?
                     """;
@@ -809,7 +810,7 @@ public class OrdemServicoDAO {
                 } else if (item instanceof Servico servico) {
 
                     String sqlServico = """
-                    UPDATE Servico
+                    UPDATE servico
                     SET Valor_Cobrado = ?
                     WHERE Id_Item = ?
                     """;
@@ -847,7 +848,7 @@ public class OrdemServicoDAO {
 
                 // Verifica se o item pertence à OS
                 String sqlVerificar = """
-                SELECT 1 FROM Item_Ordem_Servico
+                SELECT 1 FROM item_ordem_servico
                 WHERE Id_Item = ? AND Id_Ordem_Servico = ?
                 """;
 
@@ -865,7 +866,7 @@ public class OrdemServicoDAO {
                 }
 
                 // Remove o registro específico do tipo
-                String[] tabelas = {"Pneu", "Peca", "Produto", "Servico"};
+                String[] tabelas = {"pneu", "peca", "produto", "servico"};
 
                 for (String tabela : tabelas) {
 
@@ -879,7 +880,7 @@ public class OrdemServicoDAO {
 
                 // Remove o registro geral
                 String sqlItem = """
-                DELETE FROM Item_Ordem_Servico
+                DELETE FROM item_ordem_servico
                 WHERE Id_Item = ? AND Id_Ordem_Servico = ?
                 """;
 
@@ -908,7 +909,7 @@ public class OrdemServicoDAO {
 
         String sql = """
         SELECT Id_Ordem_Servico
-        FROM Ordem_Servico
+        FROM ordem_servico
         ORDER BY Data_Abertura DESC, Id_Ordem_Servico DESC
         """;
 

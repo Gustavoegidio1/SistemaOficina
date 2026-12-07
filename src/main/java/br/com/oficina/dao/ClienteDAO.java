@@ -1,3 +1,4 @@
+
 package br.com.oficina.dao;
 
 import br.com.oficina.Cliente;
@@ -15,7 +16,6 @@ import java.util.List;
 
 public class ClienteDAO {
 
-
     public List<Cliente> listarClientes() throws SQLException {
 
         List<Cliente> clientes = new ArrayList<>();
@@ -31,10 +31,10 @@ public class ClienteDAO {
                 pj.CNPJ,
                 pj.Razao_Social,
                 pj.Inscricao_Estadual
-            FROM Cliente c
-            LEFT JOIN Pessoa_Fisica pf
+            FROM cliente c
+            LEFT JOIN pessoa_fisica pf
                 ON c.Id_Cliente = pf.Id_Cliente
-            LEFT JOIN Pessoa_Juridica pj
+            LEFT JOIN pessoa_juridica pj
                 ON c.Id_Cliente = pj.Id_Cliente
             """;
 
@@ -96,12 +96,11 @@ public class ClienteDAO {
         return clientes;
     }
 
-
     public boolean cpfExiste(String cpf) throws SQLException {
 
         String sql = """
             SELECT COUNT(*)
-            FROM Pessoa_Fisica
+            FROM pessoa_fisica
             WHERE CPF = ?
             """;
 
@@ -122,7 +121,7 @@ public class ClienteDAO {
 
         String sql = """
             SELECT COUNT(*)
-            FROM Pessoa_Juridica
+            FROM pessoa_juridica
             WHERE CNPJ = ?
             """;
 
@@ -142,7 +141,7 @@ public class ClienteDAO {
     public int cadastrarCliente(Cliente cliente) throws SQLException {
 
         String sqlCliente = """
-            INSERT INTO Cliente (Nome, Endereco, Email, Telefone)
+            INSERT INTO cliente (Nome, Endereco, Email, Telefone)
             VALUES (?, ?, ?, ?)
             """;
 
@@ -178,7 +177,7 @@ public class ClienteDAO {
                 if (cliente instanceof PessoaFisica pessoaFisica) {
 
                     String sql = """
-                        INSERT INTO Pessoa_Fisica (Id_Cliente, CPF)
+                        INSERT INTO pessoa_fisica (Id_Cliente, CPF)
                         VALUES (?, ?)
                         """;
 
@@ -191,7 +190,7 @@ public class ClienteDAO {
                 } else if (cliente instanceof PessoaJuridica pessoaJuridica) {
 
                     String sql = """
-                        INSERT INTO Pessoa_Juridica
+                        INSERT INTO pessoa_juridica
                         (Id_Cliente, CNPJ, Razao_Social, Inscricao_Estadual)
                         VALUES (?, ?, ?, ?)
                         """;
@@ -218,28 +217,26 @@ public class ClienteDAO {
         }
     }
 
-
-
     public Cliente buscarClientePorId(int id) throws SQLException {
 
         String sql = """
-        SELECT
-            c.Id_Cliente,
-            c.Nome,
-            c.Endereco,
-            c.Email,
-            c.Telefone,
-            pf.CPF,
-            pj.CNPJ,
-            pj.Razao_Social,
-            pj.Inscricao_Estadual
-        FROM Cliente c
-        LEFT JOIN Pessoa_Fisica pf
-            ON c.Id_Cliente = pf.Id_Cliente
-        LEFT JOIN Pessoa_Juridica pj
-            ON c.Id_Cliente = pj.Id_Cliente
-        WHERE c.Id_Cliente = ?
-        """;
+            SELECT
+                c.Id_Cliente,
+                c.Nome,
+                c.Endereco,
+                c.Email,
+                c.Telefone,
+                pf.CPF,
+                pj.CNPJ,
+                pj.Razao_Social,
+                pj.Inscricao_Estadual
+            FROM cliente c
+            LEFT JOIN pessoa_fisica pf
+                ON c.Id_Cliente = pf.Id_Cliente
+            LEFT JOIN pessoa_juridica pj
+                ON c.Id_Cliente = pj.Id_Cliente
+            WHERE c.Id_Cliente = ?
+            """;
 
         try (
                 Connection conexao = Conexao.getConnection();
@@ -301,7 +298,6 @@ public class ClienteDAO {
         }
     }
 
-
     public void atualizarCliente(Cliente cliente) throws SQLException {
 
         if (cliente == null || cliente.getId() <= 0) {
@@ -309,7 +305,7 @@ public class ClienteDAO {
         }
 
         String sqlCliente = """
-            UPDATE Cliente
+            UPDATE cliente
             SET Nome = ?, Endereco = ?, Email = ?, Telefone = ?
             WHERE Id_Cliente = ?
             """;
@@ -338,7 +334,7 @@ public class ClienteDAO {
                 if (cliente instanceof PessoaFisica pessoaFisica) {
 
                     String sql = """
-                        UPDATE Pessoa_Fisica
+                        UPDATE pessoa_fisica
                         SET CPF = ?
                         WHERE Id_Cliente = ?
                         """;
@@ -356,7 +352,7 @@ public class ClienteDAO {
                 } else if (cliente instanceof PessoaJuridica pessoaJuridica) {
 
                     String sql = """
-                        UPDATE Pessoa_Juridica
+                        UPDATE pessoa_juridica
                         SET CNPJ = ?, Razao_Social = ?, Inscricao_Estadual = ?
                         WHERE Id_Cliente = ?
                         """;
@@ -389,11 +385,11 @@ public class ClienteDAO {
     public boolean possuiOrdensServico(int idCliente) throws SQLException {
 
         String sql = """
-        SELECT 1
-        FROM Ordem_Servico
-        WHERE Id_Cliente = ?
-        LIMIT 1
-        """;
+            SELECT 1
+            FROM ordem_servico
+            WHERE Id_Cliente = ?
+            LIMIT 1
+            """;
 
         try (
                 Connection conexao = Conexao.getConnection();
@@ -407,7 +403,6 @@ public class ClienteDAO {
         }
     }
 
-
     public void excluirCliente(int id) throws SQLException {
 
         if (id <= 0) {
@@ -415,7 +410,7 @@ public class ClienteDAO {
         }
 
         String sql = """
-            DELETE FROM Cliente
+            DELETE FROM cliente
             WHERE Id_Cliente = ?
             """;
 
@@ -433,7 +428,4 @@ public class ClienteDAO {
             }
         }
     }
-
-
-
 }

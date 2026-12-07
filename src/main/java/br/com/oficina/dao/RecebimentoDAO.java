@@ -13,7 +13,7 @@ public class RecebimentoDAO {
     public void cadastrarRecebimento(int idOrdem, Recebimento recebimento) throws SQLException {
 
         String sql = """
-            INSERT INTO Recebimento
+            INSERT INTO recebimento
             (Valor, Data_Prevista, Data_Recebimento, Forma_Pagamento, Id_Ordem_Servico)
             VALUES (?, ?, ?, ?, ?)
             """;
@@ -49,7 +49,7 @@ public class RecebimentoDAO {
 
         String sql = """
             SELECT *
-            FROM Recebimento
+            FROM recebimento
             WHERE Id_Ordem_Servico = ?
             ORDER BY Data_Prevista, Id_Recebimento
             """;
@@ -85,7 +85,7 @@ public class RecebimentoDAO {
     public boolean atualizarRecebimento(int idOrdem, Recebimento recebimento) throws SQLException {
 
         String sql = """
-            UPDATE Recebimento
+            UPDATE recebimento
             SET Valor = ?, Data_Prevista = ?, Data_Recebimento = ?, Forma_Pagamento = ?
             WHERE Id_Recebimento = ? AND Id_Ordem_Servico = ?
             """;
@@ -113,7 +113,7 @@ public class RecebimentoDAO {
     public boolean removerRecebimento(int idOrdem, int idRecebimento) throws SQLException {
 
         String sql = """
-            DELETE FROM Recebimento
+            DELETE FROM recebimento
             WHERE Id_Recebimento = ? AND Id_Ordem_Servico = ?
             """;
 
